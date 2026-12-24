@@ -306,27 +306,6 @@ export default function Signup() {
           </form>
         )}
 
-          <div className="flex items-center gap-3 my-4">
-            <div className="flex-1 border-t border-slate-200" />
-            <span className="text-xs text-slate-400">or</span>
-            <div className="flex-1 border-t border-slate-200" />
-          </div>
-
-          <button
-            type="button"
-            onClick={handleGoogle}
-            className="w-full py-2.5 px-4 rounded-lg border border-slate-300 bg-white text-slate-700 font-medium text-sm hover:bg-slate-50 transition-colors flex items-center justify-center gap-2"
-          >
-            <svg className="w-4 h-4" viewBox="0 0 24 24" aria-hidden="true">
-              <path fill="#4285F4" d="M23.5 12.3c0-.9-.1-1.5-.3-2.2H12v4.3h6.5c-.1 1.1-.8 2.7-2.4 3.8l3.7 2.9c2.3-2.1 3.7-5.1 3.7-8.8z"/>
-              <path fill="#34A853" d="M12 24c3.2 0 5.9-1.1 7.9-2.9l-3.7-2.9c-1 .7-2.4 1.2-4.2 1.2-3.2 0-5.9-2.1-6.8-5.1L1.3 17.2C3.3 21.2 7.3 24 12 24z"/>
-              <path fill="#FBBC05" d="M5.2 14.3c-.2-.7-.4-1.5-.4-2.3s.1-1.6.4-2.3L1.3 6.8C.5 8.4 0 10.1 0 12s.5 3.6 1.3 5.2l3.9-2.9z"/>
-              <path fill="#EA4335" d="M12 4.7c1.8 0 3 .8 3.7 1.4l3.3-3.2C17.9 1.1 15.2 0 12 0 7.3 0 3.3 2.8 1.3 6.8l3.9 2.9c.9-2.9 3.6-5 6.8-5z"/>
-            </svg>
-            Continue with Google
-          </button>
-
-
         <div className="mt-6 text-center text-xs text-slate-500">
           Already registered?{' '}
           <Link to="/login" className="text-emerald-600 font-medium hover:underline">
