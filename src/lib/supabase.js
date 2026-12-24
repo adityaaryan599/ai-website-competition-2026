@@ -20,3 +20,5 @@ export const supabase = createClient(
     },
   }
 )
+
+export const isSupabaseConfigured = Boolean(supabaseUrl && supabaseAnonKey)
