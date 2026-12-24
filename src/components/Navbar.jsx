@@ -1,8 +1,18 @@
 import { useState } from 'react'
-import { Link, NavLink } from 'react-router-dom'
+import { Link, NavLink, useNavigate } from 'react-router-dom'
+import { useAuth } from '../context/AuthContext.jsx'
 
 export default function Navbar() {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false)
+  const { user, signOut } = useAuth()
+  const navigate = useNavigate()
+  const displayName = user?.user_metadata?.full_name || user?.email
+
+  async function handleLogout() {
+    await signOut()
+    setIsMobileMenuOpen(false)
+    navigate('/')
+  }
 
   const navLinkClass = ({ isActive }) =>
     `px-3 py-2 rounded-md text-sm font-medium transition-colors ${
@@ -52,24 +62,41 @@ export default function Navbar() {
 
           {/* Desktop Action Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            <NavLink
-              to="/login"
-              className={({ isActive }) =>
-                `text-sm font-medium px-4 py-2 rounded-md border transition-colors ${
-                  isActive
-                    ? 'border-emerald-600 text-emerald-700 bg-emerald-50'
-                    : 'border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50'
-                }`
-              }
-            >
-              Log in
-            </NavLink>
-            <NavLink
-              to="/signup"
-              className="text-sm font-medium px-4 py-2 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-colors"
-            >
-              Sign up
-            </NavLink>
+            {user ? (
+              <>
+                <span className="text-sm font-medium text-slate-700 max-w-[180px] truncate" title={user.email}>
+                  {displayName}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="text-sm font-medium px-4 py-2 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-colors"
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <NavLink
+                  to="/login"
+                  className={({ isActive }) =>
+                    `text-sm font-medium px-4 py-2 rounded-md border transition-colors ${
+                      isActive
+                        ? 'border-emerald-600 text-emerald-700 bg-emerald-50'
+                        : 'border-slate-300 text-slate-700 hover:border-slate-400 hover:bg-slate-50'
+                    }`
+                  }
+                >
+                  Log in
+                </NavLink>
+                <NavLink
+                  to="/signup"
+                  className="text-sm font-medium px-4 py-2 rounded-md bg-emerald-600 text-white hover:bg-emerald-700 shadow-sm transition-colors"
+                >
+                  Sign up
+                </NavLink>
+              </>
+            )}
           </div>
 
           {/* Mobile Menu Button */}
@@ -133,20 +160,37 @@ export default function Navbar() {
             Admin Dashboard
           </NavLink>
           <div className="pt-3 border-t border-slate-200 flex flex-col gap-2">
-            <NavLink
-              to="/login"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className={mobileNavLinkClass}
-            >
-              Log in
-            </NavLink>
-            <NavLink
-              to="/signup"
-              onClick={() => setIsMobileMenuOpen(false)}
-              className="block w-full text-center px-3 py-2 rounded-md bg-emerald-600 text-white font-medium text-base hover:bg-emerald-700 transition-colors"
-            >
-              Sign up
-            </NavLink>
+            {user ? (
+              <>
+                <span className="px-3 py-2 text-base font-medium text-slate-700 truncate">
+                  {displayName}
+                </span>
+                <button
+                  type="button"
+                  onClick={handleLogout}
+                  className="block w-full text-center px-3 py-2 rounded-md bg-emerald-600 text-white font-medium text-base hover:bg-emerald-700 transition-colors"
+                >
+                  Log out
+                </button>
+              </>
+            ) : (
+              <>
+                <NavLink
+                  to="/login"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className={mobileNavLinkClass}
+                >
+                  Log in
+                </NavLink>
+                <NavLink
+                  to="/signup"
+                  onClick={() => setIsMobileMenuOpen(false)}
+                  className="block w-full text-center px-3 py-2 rounded-md bg-emerald-600 text-white font-medium text-base hover:bg-emerald-700 transition-colors"
+                >
+                  Sign up
+                </NavLink>
+              </>
+            )}
           </div>
         </div>
       )}
