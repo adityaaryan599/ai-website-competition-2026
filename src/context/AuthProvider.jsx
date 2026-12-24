@@ -13,6 +13,14 @@ export function AuthProvider({ children }) {
     // Fetch active session on initial load
     async function getInitialSession() {
       try {
+        // OAuth return: explicitly consume tokens from URL hash
+        const hash = new URLSearchParams(window.location.hash.replace(/^#/, ''))
+        const accessToken = hash.get('access_token')
+        const refreshToken = hash.get('refresh_token')
+        if (accessToken && refreshToken) {
+          await supabase.auth.setSession({ access_token: accessToken, refresh_token: refreshToken })
+          window.history.replaceState({}, document.title, window.location.pathname)
+        }
         const { data, error } = await supabase.auth.getSession()
         if (error) {
           console.error('[Auth] Error getting initial session:', error.message)
